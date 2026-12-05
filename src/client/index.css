@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light theme. Colours are space-separated RGB channels so Tailwind opacity modifiers work. */
+  :root {
+    color-scheme: light;
+    --c-page: 249 250 251;
+    --c-surface: 255 255 255;
+    --c-surface-alt: 243 244 246;
+    --c-field: 255 255 255;
+    --c-ink: 17 24 39;
+    --c-ink-soft: 55 65 81;
+    --c-placeholder: 107 114 128;
+    --c-line: 209 213 219;
+    --c-line-strong: 107 114 128;
+    --c-brand: 21 128 61;
+    --c-brand-hover: 22 101 52;
+    --c-brand-on: 255 255 255;
+    --c-brand-soft: 220 252 231;
+    --c-brand-soft-ink: 20 83 45;
+    --c-link: 22 101 52;
+    --c-danger: 185 28 28;
+    --c-danger-hover: 153 27 27;
+    --c-danger-on: 255 255 255;
+    --c-danger-soft: 254 242 242;
+    --c-danger-ink: 153 27 27;
+    --c-danger-line: 252 165 165;
+    --c-warn-soft: 255 251 235;
+    --c-warn-ink: 120 53 15;
+    --c-warn-line: 252 211 77;
+    --c-ok-soft: 240 253 244;
+    --c-ok-ink: 20 83 45;
+    --c-ok-line: 74 222 128;
+    --c-focus: 37 99 235;
+  }
+
+  /* Dark theme. Text/background pairs keep at least WCAG AA contrast. */
+  :root.dark {
+    color-scheme: dark;
+    --c-page: 17 24 39;
+    --c-surface: 31 41 55;
+    --c-surface-alt: 55 65 81;
+    --c-field: 17 24 39;
+    --c-ink: 243 244 246;
+    --c-ink-soft: 209 213 219;
+    --c-placeholder: 156 163 175;
+    --c-line: 75 85 99;
+    --c-line-strong: 156 163 175;
+    --c-brand: 74 222 128;
+    --c-brand-hover: 134 239 172;
+    --c-brand-on: 5 46 22;
+    --c-brand-soft: 20 83 45;
+    --c-brand-soft-ink: 187 247 208;
+    --c-link: 134 239 172;
+    --c-danger: 248 113 113;
+    --c-danger-hover: 252 165 165;
+    --c-danger-on: 69 10 10;
+    --c-danger-soft: 69 10 10;
+    --c-danger-ink: 254 202 202;
+    --c-danger-line: 153 27 27;
+    --c-warn-soft: 69 26 3;
+    --c-warn-ink: 253 230 138;
+    --c-warn-line: 180 83 9;
+    --c-ok-soft: 5 46 22;
+    --c-ok-ink: 187 247 208;
+    --c-ok-line: 21 128 61;
+    --c-focus: 96 165 250;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+
+  /* Native dropdown lists must follow the theme too (Windows/Firefox ignore color-scheme for <option>). */
+  select option {
+    background-color: rgb(var(--c-field));
+    color: rgb(var(--c-ink));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,51 @@
+# Render Blueprint: one web service (API + built React app) and one PostgreSQL database.
+# Fields marked "sync: false" are secrets: Render asks you for them when you create the Blueprint.
+databases:
+  - name: krishimitra-db
+    databaseName: krishimitra
+    user: krishimitra
+    plan: free # fine to try the app out. Choose a paid plan before real farmers use it.
+
+services:
+  - type: web
+    name: krishimitra
+    runtime: node
+    plan: free
+    # devDependencies (Vite, Tailwind) are needed to BUILD the React app, so install them explicitly.
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    # Apply database migrations (safe: additive only) and then start the server.
+    startCommand: npx prisma migrate deploy && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: krishimitra-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_URL # for example https://krishimitra.onrender.com  (the exact public address)
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: VITE_GOOGLE_CLIENT_ID # needed at BUILD time: changing it needs a new deploy
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: WEATHER_API_KEY
+        sync: false
+      - key: SMS_PROVIDER # "twilio" (or leave empty: OTP features then say they are unavailable)
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM
+        sync: false
