@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { email, name, password } from './schemas.js';
+import { email, name, password, state } from './schemas.js';
 import { normalizeIndianMobile } from '../../shared/phone.js';
 
 // Accepts "98765 43210", "+91 98765 43210" and so on; the parsed value is the clean 10-digit number.
@@ -45,3 +45,13 @@ export const recoverResetSchema = z
   .strict();
 
 export const familyOtpStartSchema = z.object({ mobile: looseMobile }).strict();
+
+/** Super Admin creates a State Admin (same rules as the command-line script). */
+export const createStateAdminSchema = z.object({ name, email, state, password }).strict();
+export const resetAdminPasswordSchema = z.object({ newPassword: password }).strict();
+
+/** Farmer deletes their own account: password (accounts that have one) or the typed email (Google-only accounts). */
+export const deleteAccountSchema = z
+  .object({ password: z.string().max(200, 'v.invalid').optional(), confirmEmail: email.optional() })
+  .strict()
+  .refine((v) => Boolean(v.password) || Boolean(v.confirmEmail), { message: 'v.passwordRequired', path: ['password'] });

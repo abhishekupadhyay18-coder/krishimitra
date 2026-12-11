@@ -16,6 +16,9 @@ This is not a penetration test. Do one before real users depend on it.
 | 6 | Server validation errors were English text | They are translation keys (`v.*`) |
 | 7 | Rate limits were per IP only | Per-person limits for AI, scan and password change; OTP has cooldown, hourly cap and attempt cap |
 | 8 | No safe way to recover a lost password/login ID | OTP recovery that never reveals whether an account exists; single-use, expiring tokens; codes stored only as HMAC |
+| 9 | State Admins could only be created or reset on the command line | Super Admin routes (`/api/super`) accept only a Super Admin, can never touch another Super Admin, and a reset signs the admin out everywhere |
+| 10 | A farmer could not delete their data | `POST /api/account/delete` (password, or typed email for Google-only accounts) with database cascade |
+| 11 | `db:seed` could run against a production database | The seed refuses to run when `NODE_ENV=production` |
 
 ## Checked and fine (by reading the code)
 Passwords bcrypt (cost 12) with a dummy comparison for unknown emails · HttpOnly + SameSite + Secure(prod) cookies · every farmer-owned query is scoped by the

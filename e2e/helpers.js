@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 
 export const API = 'http://localhost:3000';
 export const PASSWORD = 'E2ePassw0rd!';
+export const SUPER = { email: 'e2e.super@example.com', password: 'E2eSuper123' };
 export const ADMINS = {
   UP: { email: 'e2e.up.admin@example.com', password: 'E2eAdmin123', state: 'Uttar Pradesh' },
   BR: { email: 'e2e.bihar.admin@example.com', password: 'E2eAdmin123', state: 'Bihar' },

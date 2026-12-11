@@ -54,8 +54,8 @@ Status is changed only on the server. Google sign-in does **not** skip approval.
 * *I know my email* -> OTP -> new password.
 * *I forgot my email* -> name + mobile -> OTP -> the login email is shown -> new password.
 The answer is identical whether or not an account matches (no account guessing). Codes last 10 minutes, allow 5 tries, and each number
-gets at most 5 SMS per hour. After a reset or a password change, **all older sessions are signed out**. State Admin accounts are reset with
-`npm run admin:create` (same email, new password).
+gets at most 5 SMS per hour. After a reset or a password change, **all older sessions are signed out**. State Admin passwords are reset by a Super Admin (or
+`npm run admin:create` with the same email and a new password).
 
 ## Family members (real permissions)
 A farmer adds a family member with a **mobile number** and permissions. The member opens **/family**, signs in with an **OTP** (no password
@@ -106,3 +106,19 @@ Use the same `/api`. Sign in with header `X-Client: mobile` and keep the returne
 Upload crop photos as multipart field `image`. Chat history uses `{role, content}`. Import `src/shared/*` for rules and translations.
 
 See `docs/TROUBLESHOOTING.md` and `docs/SECURITY-AUDIT.md`.
+
+## Super Admin, account deletion and the demo seed
+
+- **Super Admin** (`/super`): create the first one on the command line, then manage everything from the page:
+  `npm run admin:create -- --role SUPER_ADMIN --email you@example.com --name "Your Name" --password "a long password"`.
+  From the page a Super Admin sees farmers per state, creates State Admins, resets their passwords and removes them.
+  There is no way to become a Super Admin through the website.
+- **Delete my account** (Profile -> Security): a farmer can permanently delete their profile, farm details, income/expenses,
+  work history and family list. It asks for the password (or the typed email for accounts without a password).
+- **Demo seed is blocked in production:** `npm run db:seed` refuses to run when `NODE_ENV=production`
+  (set `ALLOW_DEMO_SEED=true` only for a staging database).
+- **API reference:** `docs/API.md` (includes how a mobile app signs in).
+
+## Operations notes
+
+- **Rate limits are kept in memory.** That is correct for one server instance (the default on Render). If you ever run several instances, move the limiters to a shared store such as Redis.

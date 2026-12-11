@@ -435,7 +435,6 @@ export default {
   'review.reasonLabel': 'Reason for rejection (required)',
   'review.confirmReject': 'Confirm Rejection',
   'super.title': 'Super Admin',
-  'super.placeholder': 'Super Admin tools are not built yet.',
 
   // ---- Phase 6: account recovery, password change, family access
   'auth.forgot': 'Forgot password or login ID?',
@@ -514,4 +513,35 @@ export default {
   'error.NO_PASSWORD_SET': 'This account signs in with Google and has no password yet. Use "Forgot password or login ID?" on the login page to create one.',
   'error.BAD_ORIGIN': 'This request was blocked for security reasons.',
   'error.PERMISSION_DENIED': 'You do not have permission to do this.',
+
+  // ---- Super Admin and account deletion
+
+  // ---- Super Admin and account deletion
+
+  // ---- Super Admin and account deletion
+  'super.subtitle': 'System administration',
+  'super.overview': 'Farmers by state',
+  'super.waiting': 'Waiting for approval',
+  'super.noFarmers': 'No farmers have registered yet.',
+  'super.stateAdminsCount': 'State admins: {count}',
+  'super.adminsTitle': 'State Admins',
+  'super.noAdmins': 'No state admins yet.',
+  'super.addAdmin': 'Add State Admin',
+  'super.create': 'Create State Admin',
+  'super.creating': 'Creating…',
+  'super.created': 'State admin created.',
+  'super.resetPassword': 'Reset password',
+  'super.newPassword': 'New password',
+  'super.passwordReset': 'Password reset. The admin has been signed out everywhere.',
+  'super.remove': 'Remove',
+  'super.removeConfirm': 'Remove {name}? They will no longer be able to sign in.',
+  'account.deleteTitle': 'Delete my account',
+  'account.deleteWarning': 'This permanently deletes your profile, farm details, income and expenses, work history and family members. It cannot be undone. Chat history saved on this device is cleared too.',
+  'account.deletePassword': 'Your password',
+  'account.deleteEmail': 'Type your email to confirm (only needed if your account has no password)',
+  'account.deleteButton': 'Delete my account permanently',
+  'account.deleting': 'Deleting…',
+  'account.deleteConfirm': 'Delete your account permanently? This cannot be undone.',
+  'v.emailMismatch': 'The email does not match your account',
+  'error.CONFIRMATION_MISMATCH': 'The email you typed does not match your account.',
 };

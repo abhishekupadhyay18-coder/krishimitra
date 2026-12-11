@@ -5,7 +5,6 @@ import { NotificationProvider } from './context/NotificationContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import ApprovedOnly from './components/ApprovedOnly.jsx';
-import AppShell from './components/AppShell.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RecoverAccountPage from './pages/RecoverAccountPage.jsx';
 import FamilyLoginPage from './pages/FamilyLoginPage.jsx';
@@ -22,6 +21,7 @@ import FamilyPage from './pages/FamilyPage.jsx';
 import HelplinePage from './pages/HelplinePage.jsx';
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
 import AdminReviewPage from './pages/AdminReviewPage.jsx';
+import SuperAdminPage from './pages/SuperAdminPage.jsx';
 import DevPage from './pages/DevPage.jsx';
 import { homeFor } from './utils/routes.js';
 
@@ -30,15 +30,6 @@ function RootRedirect() {
   const { t } = useI18n();
   if (loading) return <p className="p-6 text-ink-soft">{t('common.loading')}</p>;
   return <Navigate to={user ? homeFor(user) : '/login'} replace />;
-}
-
-function SuperAdminPlaceholder() {
-  const { t } = useI18n();
-  return (
-    <AppShell title={t('super.title')}>
-      <p>{t('super.placeholder')}</p>
-    </AppShell>
-  );
 }
 
 const farmer = (element) => <ProtectedRoute roles={['FARMER']}>{element}</ProtectedRoute>;
@@ -82,7 +73,7 @@ export default function App() {
 
                 <Route path="/admin" element={<ProtectedRoute roles={['STATE_ADMIN']}><AdminDashboardPage /></ProtectedRoute>} />
                 <Route path="/admin/farmers/:id" element={<ProtectedRoute roles={['STATE_ADMIN']}><AdminReviewPage /></ProtectedRoute>} />
-                <Route path="/super" element={<ProtectedRoute roles={['SUPER_ADMIN']}><SuperAdminPlaceholder /></ProtectedRoute>} />
+                <Route path="/super" element={<ProtectedRoute roles={['SUPER_ADMIN']}><SuperAdminPage /></ProtectedRoute>} />
 
                 {import.meta.env.DEV && <Route path="/dev" element={<DevPage />} />}
                 <Route path="*" element={<Navigate to="/" replace />} />

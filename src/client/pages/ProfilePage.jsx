@@ -3,6 +3,7 @@ import AppShell from '../components/AppShell.jsx';
 import Field from '../components/Field.jsx';
 import StatusBanner from '../components/StatusBanner.jsx';
 import ChangePasswordForm from '../components/ChangePasswordForm.jsx';
+import DeleteAccountForm from '../components/DeleteAccountForm.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../context/I18nContext.jsx';
 import { THEMES, useTheme } from '../context/ThemeContext.jsx';
@@ -222,6 +223,9 @@ export default function ProfilePage() {
           </dl>
           <div className="mt-4 border-t border-line pt-4">
             <ChangePasswordForm />
+          </div>
+          <div className="mt-6 border-t border-line pt-4">
+            <DeleteAccountForm />
           </div>
         </section>
       </div>

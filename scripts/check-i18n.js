@@ -101,12 +101,17 @@ for (const code of codes) {
 }
 ['error.generic', 'error.loadFailed'].forEach(need);
 
+// keys the server sends as field errors (for example 'v.currentPasswordWrong') count as used
+for (const file of walk(path.join(root, 'src/server'))) {
+  for (const m of fs.readFileSync(file, 'utf8').matchAll(/'(v\.[A-Za-z0-9_]+)'/g)) used.add(m[1]);
+}
+
 // unused keys (informational). A key counts as used if its exact text appears as a quoted string anywhere in
 // src/client (this covers keys kept in arrays/maps). API error keys are skipped: they are chosen at runtime
 // from the server's error code.
 const clientSource = walk(path.join(root, 'src/client')).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 for (const key of Object.keys(reference)) {
-  if (key.startsWith('error.') || used.has(key) || clientSource.includes(`'${key}'`)) continue;
+  if (key.startsWith('error.') || key.startsWith('v.') || used.has(key) || clientSource.includes(`'${key}'`)) continue;
   if ([...dynamicPrefixes].some((p) => key.startsWith(p))) continue;
   warnings.push(`unused key: ${key}`);
 }

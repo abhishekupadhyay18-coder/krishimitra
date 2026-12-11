@@ -8,7 +8,7 @@ import { LANGUAGE_CODES } from '../../shared/i18n/languages.js';
 export const email = z.string().trim().toLowerCase().email('v.email').max(254, 'v.email');
 export const name = z.string().trim().min(2, 'v.name').max(100, 'v.name');
 export const mobile = z.string().trim().regex(/^[6-9]\d{9}$/, 'v.mobile');
-const state = z.enum(INDIAN_STATES, { errorMap: () => ({ message: 'v.state' }) });
+export const state = z.enum(INDIAN_STATES, { errorMap: () => ({ message: 'v.state' }) });
 const district = z.string().trim().min(2, 'v.district').max(100, 'v.district');
 const landSize = z.coerce
   .number({ invalid_type_error: 'v.required' })

@@ -21,6 +21,8 @@ import familyAccessRoutes from './routes/familyAccess.routes.js';
 import aiRoutes from './routes/ai.routes.js';
 import weatherRoutes from './routes/weather.routes.js';
 import schemesRoutes from './routes/schemes.routes.js';
+import accountRoutes from './routes/account.routes.js';
+import superAdminRoutes from './routes/superAdmin.routes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -74,6 +76,8 @@ app.use('/api/family-access', familyAccessRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/weather', weatherRoutes);
 app.use('/api/schemes', schemesRoutes);
+app.use('/api/account', accountRoutes);
+app.use('/api/super', superAdminRoutes);
 app.use('/api', notFound);
 
 if (env.NODE_ENV === 'production') {

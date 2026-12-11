@@ -434,7 +434,6 @@ export default {
   'review.reasonLabel': 'अस्वीकार करने का कारण (ज़रूरी)',
   'review.confirmReject': 'अस्वीकृति की पुष्टि करें',
   'super.title': 'सुपर एडमिन',
-  'super.placeholder': 'सुपर एडमिन के टूल अभी बनाए नहीं गए हैं।',
 
   // ---- Phase 6: account recovery, password change, family access
   'auth.forgot': 'पासवर्ड या लॉग इन आईडी भूल गए?',
@@ -513,4 +512,35 @@ export default {
   'error.NO_PASSWORD_SET': 'यह खाता Google से साइन इन करता है और इसमें अभी पासवर्ड नहीं है। पासवर्ड बनाने के लिए लॉग इन पेज पर "पासवर्ड या लॉग इन आईडी भूल गए?" इस्तेमाल करें।',
   'error.BAD_ORIGIN': 'सुरक्षा कारणों से इस अनुरोध को रोक दिया गया।',
   'error.PERMISSION_DENIED': 'आपको यह करने की अनुमति नहीं है।',
+
+  // ---- Super Admin and account deletion
+
+  // ---- Super Admin and account deletion
+
+  // ---- Super Admin and account deletion
+  'super.subtitle': 'सिस्टम प्रशासन',
+  'super.overview': 'राज्यवार किसान',
+  'super.waiting': 'मंज़ूरी का इंतज़ार',
+  'super.noFarmers': 'अभी तक किसी किसान ने रजिस्टर नहीं किया है।',
+  'super.stateAdminsCount': 'राज्य एडमिन: {count}',
+  'super.adminsTitle': 'राज्य एडमिन',
+  'super.noAdmins': 'अभी कोई राज्य एडमिन नहीं है।',
+  'super.addAdmin': 'राज्य एडमिन जोड़ें',
+  'super.create': 'राज्य एडमिन बनाएँ',
+  'super.creating': 'बनाया जा रहा है…',
+  'super.created': 'राज्य एडमिन बना दिया गया।',
+  'super.resetPassword': 'पासवर्ड रीसेट करें',
+  'super.newPassword': 'नया पासवर्ड',
+  'super.passwordReset': 'पासवर्ड रीसेट हो गया। एडमिन को हर जगह से साइन आउट कर दिया गया है।',
+  'super.remove': 'हटाएँ',
+  'super.removeConfirm': '{name} को हटाएँ? वे फिर साइन इन नहीं कर पाएँगे।',
+  'account.deleteTitle': 'मेरा खाता हटाएँ',
+  'account.deleteWarning': 'इससे आपकी प्रोफ़ाइल, खेत की जानकारी, आमदनी और खर्च, कामकाज का इतिहास और परिवार के सदस्य हमेशा के लिए हट जाएँगे। इसे वापस नहीं किया जा सकता। इस डिवाइस पर सहेजा गया चैट इतिहास भी साफ़ हो जाएगा।',
+  'account.deletePassword': 'आपका पासवर्ड',
+  'account.deleteEmail': 'पुष्टि के लिए अपना ईमेल लिखें (सिर्फ़ तब जब आपके खाते में पासवर्ड न हो)',
+  'account.deleteButton': 'मेरा खाता हमेशा के लिए हटाएँ',
+  'account.deleting': 'हटाया जा रहा है…',
+  'account.deleteConfirm': 'अपना खाता हमेशा के लिए हटाएँ? इसे वापस नहीं किया जा सकता।',
+  'v.emailMismatch': 'यह ईमेल आपके खाते से मेल नहीं खाता',
+  'error.CONFIRMATION_MISMATCH': 'आपने जो ईमेल लिखा वह आपके खाते से मेल नहीं खाता।',
 };

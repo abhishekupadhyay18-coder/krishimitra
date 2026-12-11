@@ -71,11 +71,10 @@ export function NotificationProvider({ children }) {
     setState((s) => ({ ...s, items: [] }));
   }, []);
 
-  const items = state.userId === userId ? state.items : [];
-  const value = useMemo(
-    () => ({ items, unreadCount: items.filter((n) => !n.read).length, addNotification, markAllRead, clearAll }),
-    [items, addNotification, markAllRead, clearAll],
-  );
+  const value = useMemo(() => {
+    const items = state.userId === userId ? state.items : [];
+    return { items, unreadCount: items.filter((n) => !n.read).length, addNotification, markAllRead, clearAll };
+  }, [state, userId, addNotification, markAllRead, clearAll]);
 
   return <NotificationContext.Provider value={value}>{children}</NotificationContext.Provider>;
 }
